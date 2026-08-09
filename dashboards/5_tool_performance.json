@@ -1,0 +1,15 @@
+{
+  "id": 5,
+  "title": "5. Tool Performance",
+  "tags": ["agentguard", "gateway"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Tool Execution Latency (seconds)",
+      "type": "timeseries",
+      "targets": [{ "expr": "agentguard_tool_execution_latency_seconds_sum / agentguard_tool_execution_latency_seconds_count", "refId": "A" }]
+    }
+  ],
+  "schemaVersion": 38,
+  "uid": "agentguard-tool-performance"
+}

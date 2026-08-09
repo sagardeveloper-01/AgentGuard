@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentGuard | Runtime Policy Enforcement Dashboard</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <span>AgentGuard</span>
+        </div>
+
+        <ul class="nav-list">
+            <li class="nav-item active" data-screen="screen-overview">1. Overview</li>
+            <li class="nav-item" data-screen="screen-agents">2. Agents</li>
+            <li class="nav-item" data-screen="screen-agent-details">3. Agent Profile</li>
+            <li class="nav-item" data-screen="screen-tasks">4. Active Tasks</li>
+            <li class="nav-item" data-screen="screen-decisions">5. Decisions</li>
+            <li class="nav-item" data-screen="screen-risk-events">6. Risk Incidents</li>
+            <li class="nav-item" data-screen="screen-trajectory">7. Trajectory Viewer</li>
+            <li class="nav-item" data-screen="screen-approvals">8. Approval Queue</li>
+            <li class="nav-item" data-screen="screen-policies">9. Policies</li>
+            <li class="nav-item" data-screen="screen-capabilities">10. Capabilities</li>
+            <li class="nav-item" data-screen="screen-audit">11. Audit Ledger</li>
+            <li class="nav-item" data-screen="screen-experiments">12. Research Paper</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+        <header class="topbar">
+            <h1 class="screen-title" id="screen-title">Security Overview</h1>
+            <div class="topbar-right">
+                <div class="status-badge">
+                    <div class="status-dot"></div>
+                    <span>System Active | Zero-Trust Enforced</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-container">
+
+            <!-- 1. SECURITY OVERVIEW -->
+            <section id="screen-overview" class="screen-container">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Total Registered Agents</div>
+                        <div class="metric-value" id="overview-total-agents">14</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Active Agents</div>
+                        <div class="metric-value" id="overview-active-agents" style="color: #34d399;">12</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Actions Today</div>
+                        <div class="metric-value" id="overview-actions-today">1,420</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Allowed Actions</div>
+                        <div class="metric-value" id="overview-allowed" style="color: #34d399;">1,380</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Denied Actions</div>
+                        <div class="metric-value" id="overview-denied" style="color: #f87171;">32</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Approval Required</div>
+                        <div class="metric-value" id="overview-approval" style="color: #fbbf24;">8</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. AGENTS DIRECTORY -->
+            <section id="screen-agents" class="screen-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Agent ID</th>
+                                <th>Name</th>
+                                <th>Owner</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="agents-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. AGENT DETAILS -->
+            <section id="screen-agent-details" class="screen-container hidden">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Agent ID</div>
+                        <div class="metric-value" id="agent-detail-id" style="font-size: 1.2rem;">agt_2002</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Name</div>
+                        <div class="metric-value" id="agent-detail-name" style="font-size: 1.2rem;">RefundProcessorAgent</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Owner</div>
+                        <div class="metric-value" id="agent-detail-owner" style="font-size: 1.2rem;">usr_1001</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Status</div>
+                        <div class="metric-value" id="agent-detail-status" style="font-size: 1.2rem; color: #34d399;">ACTIVE</div>
+                    </div>
+                </div>
+                <div class="metric-card" style="margin-top: 1rem;">
+                    <div class="metric-label">Granted Capabilities</div>
+                    <p id="agent-detail-caps" style="color: var(--text-main); font-size: 0.95rem;">customer.read, order.read, payment.refund</p>
+                </div>
+            </section>
+
+            <!-- 4. ACTIVE TASKS -->
+            <section id="screen-tasks" class="screen-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Task ID</th>
+                                <th>Agent ID</th>
+                                <th>User ID</th>
+                                <th>Task Type</th>
+                                <th>Granted Capabilities</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. AUTHORIZATION DECISIONS STREAM -->
+            <section id="screen-decisions" class="screen-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Agent ID</th>
+                                <th>Requested Capability</th>
+                                <th>Decision</th>
+                                <th>Risk Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="decisions-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 6. HIGH-RISK INCIDENTS -->
+            <section id="screen-risk-events" class="screen-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Event ID</th>
+                                <th>Agent ID</th>
+                                <th>Task ID</th>
+                                <th>Risk Level & Score</th>
+                                <th>Compounding Risk Factors</th>
+                            </tr>
+                        </thead>
+                        <tbody id="risk-events-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 7. TRAJECTORY VIEWER -->
+            <section id="screen-trajectory" class="screen-container hidden">
+                <div id="trajectory-timeline-container"></div>
+            </section>
+
+            <!-- 8. APPROVAL QUEUE -->
+            <section id="screen-approvals" class="screen-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Agent ID</th>
+                                <th>Capability</th>
+                                <th>Risk Level</th>
+                                <th>Parameters</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="approvals-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 9. POLICIES -->
+            <section id="screen-policies" class="screen-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Policy ID</th>
+                                <th>Policy Name</th>
+                                <th>Precedence</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="policies-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 10. CAPABILITIES -->
+            <section id="screen-capabilities" class="screen-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Capability Name</th>
+                                <th>Resource Type</th>
+                                <th>Action</th>
+                                <th>Risk Category</th>
+                                <th>Approval Required</th>
+                            </tr>
+                        </thead>
+                        <tbody id="capabilities-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 11. AUDIT TIMELINE -->
+            <section id="screen-audit" class="screen-container hidden">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Event ID</th>
+                                <th>Agent ID</th>
+                                <th>Action</th>
+                                <th>Decision</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 12. RESEARCH PAPER EXPERIMENT DASHBOARD -->
+            <section id="screen-experiments" class="screen-container hidden">
+                <div id="experiment-results-container"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": 8,
+  "title": "8. AI Provider Health",
+  "tags": ["agentguard", "ai"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Total LLM Security Assister Calls",
+      "type": "stat",
+      "targets": [{ "expr": "agentguard_llm_calls_total", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "title": "Total LLM Provider Outages / Failures",
+      "type": "stat",
+      "targets": [{ "expr": "agentguard_llm_failures_total", "refId": "A" }]
+    }
+  ],
+  "schemaVersion": 38,
+  "uid": "agentguard-ai-provider-health"
+}

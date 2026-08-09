@@ -1,0 +1,15 @@
+{
+  "id": 3,
+  "title": "3. High-Risk Agents",
+  "tags": ["agentguard", "risk"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Risk Assessments Total",
+      "type": "stat",
+      "targets": [{ "expr": "agentguard_risk_assessments_total", "refId": "A" }]
+    }
+  ],
+  "schemaVersion": 38,
+  "uid": "agentguard-high-risk-agents"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 6,
+  "title": "6. Approval Queue",
+  "tags": ["agentguard", "approval"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Human-in-the-Loop Approvals Total",
+      "type": "stat",
+      "targets": [{ "expr": "agentguard_approvals_total", "refId": "A" }]
+    }
+  ],
+  "schemaVersion": 38,
+  "uid": "agentguard-approval-queue"
+}

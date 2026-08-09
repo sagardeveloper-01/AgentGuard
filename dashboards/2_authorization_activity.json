@@ -1,0 +1,15 @@
+{
+  "id": 2,
+  "title": "2. Authorization Activity",
+  "tags": ["agentguard", "authorization"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Authorization Rate (ops/sec)",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(agentguard_authorization_decisions_total[1m])", "refId": "A" }]
+    }
+  ],
+  "schemaVersion": 38,
+  "uid": "agentguard-authorization-activity"
+}

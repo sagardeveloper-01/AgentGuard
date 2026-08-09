@@ -1,0 +1,15 @@
+{
+  "id": 7,
+  "title": "7. Kafka/Event Health",
+  "tags": ["agentguard", "kafka"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Kafka Consumer Lag",
+      "type": "stat",
+      "targets": [{ "expr": "agentguard_kafka_consumer_lag", "refId": "A" }]
+    }
+  ],
+  "schemaVersion": 38,
+  "uid": "agentguard-kafka-event-health"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 4,
+  "title": "4. Security Incidents",
+  "tags": ["agentguard", "incidents"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Trajectory Pattern Detections",
+      "type": "stat",
+      "targets": [{ "expr": "agentguard_trajectory_detections_total", "refId": "A" }]
+    }
+  ],
+  "schemaVersion": 38,
+  "uid": "agentguard-security-incidents"
+}
