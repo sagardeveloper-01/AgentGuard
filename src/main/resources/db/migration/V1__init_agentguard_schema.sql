@@ -88,39 +88,8 @@ CREATE TABLE policy_rules (
 
 CREATE INDEX idx_policy_rules_tool_action ON policy_rules(tool_name, action_type);
 
--- 4. Trajectory Action Events
-CREATE TABLE trajectory_events (
-    event_id VARCHAR(64) PRIMARY KEY,
-    task_id VARCHAR(64) NOT NULL REFERENCES agent_sessions(task_id),
-    agent_id VARCHAR(64) NOT NULL REFERENCES agents(agent_id),
-    tool_name VARCHAR(64) NOT NULL,
-    action_type VARCHAR(64) NOT NULL,
-    parameters_json JSONB,
-    risk_score DOUBLE PRECISION NOT NULL DEFAULT 0.0,
-    execution_status VARCHAR(32) NOT NULL DEFAULT 'EXECUTED',
-    timestamp TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX idx_trajectory_task_ts ON trajectory_events(task_id, timestamp DESC);
-
--- 5. Human-in-the-Loop (HITL) Approval Requests
-CREATE TABLE approval_requests (
-    approval_id VARCHAR(64) PRIMARY KEY,
-    task_id VARCHAR(64) NOT NULL REFERENCES agent_sessions(task_id),
-    agent_id VARCHAR(64) NOT NULL REFERENCES agents(agent_id),
-    tool_name VARCHAR(64) NOT NULL,
-    action_type VARCHAR(64) NOT NULL,
-    parameters_json JSONB,
-    risk_score DOUBLE PRECISION NOT NULL,
-    status VARCHAR(32) NOT NULL DEFAULT 'PENDING', -- PENDING, APPROVED, REJECTED, EXPIRED
-    token_hash VARCHAR(128) NOT NULL,
-    expires_at TIMESTAMP WITH TIME ZONE NOT NULL,
-    decision_by VARCHAR(64),
-    decided_at TIMESTAMP WITH TIME ZONE,
-    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX idx_approval_status ON approval_requests(status, expires_at);
+-- Note: trajectory_events is defined in V6__trajectory_engine_schema.sql
+-- Note: approval_requests is defined in V7__hitl_approval_schema.sql
 
 -- 6. Cryptographic Block-Linked Immutable Audit Ledger
 CREATE TABLE audit_ledger_entries (

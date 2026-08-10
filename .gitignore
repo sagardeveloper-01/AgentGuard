@@ -1,0 +1,37 @@
+# Environment & Secret Files (CRITICAL: NEVER COMMIT SECRETS)
+.env
+*.pem
+*.key
+*.p12
+
+# Build Output & Dependencies
+target/
+*.jar
+*.war
+*.ear
+*.rar
+*.class
+
+# IDE & Editor Files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+
+# Log Files
+*.log
+logs/
+
+# Container Data Directories (Local Persistence)
+postgres_data/
+redis_data/
+prometheus_data/
+grafana_data/

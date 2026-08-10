@@ -11,7 +11,7 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 
 -- 2. Add owner_user_id FK and optimistic locking version to agents
 ALTER TABLE agents ADD COLUMN IF NOT EXISTS owner_user_id VARCHAR(64) REFERENCES users(user_id);
-ALTER TABLE agents ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE agents ADD COLUMN IF NOT EXISTS version_opt BIGINT NOT NULL DEFAULT 0;
 
 -- 3. Add performance and IDOR lookup indexes
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
